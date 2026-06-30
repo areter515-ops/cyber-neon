@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Neon Interface</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .glow-bg {
+            animation: pulse-glow 4s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-zinc-100 font-mono antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- СЕКЦИЯ 1: НЕОНОВЫЙ ХЕДЕР И ГЕРОЙ -->
+    <header class="border-b border-cyan-500/20 bg-black/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="text-cyan-400 font-black tracking-widest text-sm animate-pulse">CYBER_LAB//</div>
+            <a href="https://t.me/Xadj1ev10" target="_blank"
+                class="text-xs font-bold border border-cyan-500/40 text-cyan-400 px-4 py-2 rounded hover:bg-cyan-500 hover:text-black hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition-all">DEV:
+                @Xadj1ev10 ↗</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+
+        <!-- СЕКЦИЯ 2: ГЕРОЙ ЭКРАН -->
+        <section class="text-center py-12 space-y-6 relative">
+            <div class="absolute inset-0 bg-radial from-cyan-500/10 via-transparent to-transparent blur-3xl glow-bg">
+            </div>
+            <span
+                class="px-3 py-1 text-[10px] font-black uppercase tracking-widest text-fuchsia-400 border border-fuchsia-500/30 bg-fuchsia-950/20 rounded">System
+                Status: Active</span>
+            <h1
+                class="text-4xl md:text-7xl font-black tracking-tighter bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-indigo-400 bg-clip-text text-transparent transform hover:scale-[1.01] transition-transform duration-300">
+                FUTURE INTERFACE
+            </h1>
+            <p class="text-zinc-400 max-w-md mx-auto text-xs md:text-sm leading-relaxed font-sans">
+                Ультра-современный дизайн с неоновыми акцентами, чистой логикой на Tailwind CSS и JavaScript, созданный
+                фронтенд-разработчиком Хаджиевым Жасуром.
+            </p>
+            <div class="pt-4">
+                <a href="#calc"
+                    class="inline-block px-6 py-3 border-2 border-cyan-500 text-cyan-400 font-bold uppercase text-xs tracking-widest hover:bg-cyan-500 hover:text-black hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] active:scale-95 transition-all">Тест
+                    Интерактива ↓</a>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ 3: ТЕХНОЛОГИЧЕСКИЕ КАРТОЧКИ (ХОВЕР-ДВИЖЕНИЕ) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+                class="border border-zinc-900 bg-zinc-950/80 p-6 rounded-lg hover:border-cyan-400 hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(34,211,238,0.15)] transition-all duration-300 group">
+                <div class="text-cyan-400 font-black text-lg group-hover:scale-105 transition-transform">01 // NEON
+                    SHADOWS</div>
+                <p class="text-xs text-zinc-500 mt-2 font-sans">Кастомные размытые тени создают ощущение глубины и
+                    свечения элементов интерфейса в темноте.</p>
+            </div>
+            <div
+                class="border border-zinc-900 bg-zinc-950/80 p-6 rounded-lg hover:border-fuchsia-500 hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(240,46,170,0.15)] transition-all duration-300 group">
+                <div class="text-fuchsia-400 font-black text-lg group-hover:scale-105 transition-transform">02 //
+                    LIGHTNING STEP</div>
+                <p class="text-xs text-zinc-500 mt-2 font-sans">Мгновенный отклик интерфейса благодаря легковесному коду
+                    Tailwind без лишних тяжелых библиотек.</p>
+            </div>
+            <div
+                class="border border-zinc-900 bg-zinc-950/80 p-6 rounded-lg hover:border-indigo-500 hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(99,102,241,0.15)] transition-all duration-300 group">
+                <div class="text-indigo-400 font-black text-lg group-hover:scale-105 transition-transform">03 // HOVER
+                    LOGIC</div>
+                <p class="text-xs text-zinc-500 mt-2 font-sans">Каждая плашка плавно реагирует на курсор мыши, вовлекая
+                    пользователя во взаимодействие с сайтом.</p>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ 4: ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР НА JS -->
+        <section id="calc"
+            class="bg-zinc-950/60 border border-zinc-900 rounded-2xl p-6 md:p-8 max-w-xl mx-auto space-y-4 shadow-xl relative">
+            <div
+                class="absolute top-0 right-6 -translate-y-1/2 bg-cyan-500 text-black font-black text-[9px] px-2 py-0.5 rounded">
+                JS MOD//</div>
+            <h4 class="text-xs font-black uppercase tracking-widest text-center text-zinc-400">Калькулятор Сроков
+                Проекта</h4>
+            <div class="space-y-2">
+                <label class="text-[10px] text-zinc-500 uppercase font-bold block">Выберите тип разработки:</label>
+                <select id="cyber-select" onchange="calcCyberPrice()"
+                    class="w-full bg-zinc-900 border border-zinc-800 text-cyan-400 rounded-lg p-3 text-xs font-bold focus:outline-none focus:border-cyan-400 cursor-pointer">
+                    <option value="3">Мини-Лендинг (Стильный одностраничник)</option>
+                    <option value="5">Сложный промо-сайт (С анимациями)</option>
+                    <option value="7">Топовый хай-тек проект (Максимальный интерактив)</option>
+                </select>
+            </div>
+            <div class="p-4 bg-zinc-900/50 rounded-lg flex justify-between items-center border border-zinc-800">
+                <span class="text-xs text-zinc-400 font-sans">Расчетное время сборки:</span>
+                <span id="cyber-result" class="text-sm font-black text-fuchsia-400 tracking-wider">3 РАБОЧИХ ДНЯ</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- КИБЕР-ФУТЕР -->
+    <footer class="border-t border-zinc-900 mt-24 bg-zinc-950/40">
+        <div
+            class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
+            <div class="text-zinc-600 font-mono">© 2026 / JASUR DEV. ALL RIGHTS RESERVED.</div>
+            <a href="https://t.me/Xadj1ev10" target="_blank"
+                class="px-5 py-2.5 bg-fuchsia-600 text-white font-bold uppercase rounded hover:bg-fuchsia-500 hover:shadow-[0_0_15px_rgba(240,46,170,0.4)] transition-all">
+                СВЯЗАТЬСЯ В TELEGRAM ↗
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function calcCyberPrice() {
+            const select = document.getElementById('cyber-select');
+            const result = document.getElementById('cyber-result');
+            if (select.value === '3') result.textContent = '3 РАБОЧИХ ДНЯ';
+            else if (select.value === '5') result.textContent = '5 РАБОЧИХ ДНЕЙ';
+            else result.textContent = '7 РАБОЧИХ ДНЕЙ';
+        }
+    </script>
+</body>
+
+</html>
